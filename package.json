@@ -1,0 +1,9 @@
+{
+  "name": "watch-price-analyzer-vercel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "手表型号识别与近30天价格走势分析网站",
+  "engines": {
+    "node": ">=20"
+  }
+}

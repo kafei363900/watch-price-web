@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="上传商品截图和近30天价格走势图，自动识别手表型号并分析价格走势。" />
+  <title>手表型号与价格分析</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div class="badge">WATCH PRICE AI</div>
+      <h1>手表型号与价格分析</h1>
+      <p>上传商品详情截图和近30天价格走势图，自动识别型号、价格区间、涨跌阶段与购买时机。</p>
+    </header>
+
+    <section class="panel uploader-panel">
+      <div class="upload-grid">
+        <label class="upload-card" id="productCard">
+          <input id="productInput" type="file" accept="image/png,image/jpeg,image/webp" />
+          <span class="step">01</span>
+          <strong>商品详情截图</strong>
+          <small>尽量包含商品图片、标题、规格与页面售价</small>
+          <div class="preview-box" id="productPreview"><span>点击选择图片</span></div>
+        </label>
+
+        <label class="upload-card" id="priceCard">
+          <input id="priceInput" type="file" accept="image/png,image/jpeg,image/webp" />
+          <span class="step">02</span>
+          <strong>近30天价格截图</strong>
+          <small>尽量包含完整曲线、坐标、日期和成交均价</small>
+          <div class="preview-box" id="pricePreview"><span>点击选择图片</span></div>
+        </label>
+      </div>
+
+      <div class="action-row">
+        <button id="analyzeButton" type="button">开始分析</button>
+        <p>图片会先在浏览器中压缩，再发送到服务器分析。</p>
+      </div>
+      <div id="errorBox" class="message error hidden" role="alert"></div>
+      <div id="statusBox" class="message status hidden" role="status"></div>
+    </section>
+
+    <section id="resultSection" class="results hidden">
+      <div class="panel result-header">
+        <div>
+          <span class="eyebrow">识别结果</span>
+          <h2 id="modelName">—</h2>
+          <p id="productTitle">—</p>
+        </div>
+        <div class="confidence">
+          <span>型号置信度</span>
+          <strong id="confidenceValue">—</strong>
+        </div>
+      </div>
+
+      <div class="metrics">
+        <article class="metric"><span>品牌</span><strong id="brandValue">—</strong></article>
+        <article class="metric"><span>页面售价</span><strong id="listedPrice">—</strong></article>
+        <article class="metric"><span>成交均价</span><strong id="averagePrice">—</strong></article>
+        <article class="metric"><span>30天最高</span><strong id="highPrice">—</strong></article>
+        <article class="metric"><span>30天最低</span><strong id="lowPrice">—</strong></article>
+        <article class="metric"><span>当前价位</span><strong id="priceStage">—</strong></article>
+      </div>
+
+      <section class="panel chart-panel">
+        <div class="section-title"><div><span class="eyebrow">PRICE TREND</span><h2>近30天价格走势</h2></div><span id="approxBadge" class="soft-badge hidden">估算数据</span></div>
+        <div id="chartWrap" class="chart-wrap"></div>
+      </section>
+
+      <div class="two-column">
+        <section class="panel text-panel"><span class="eyebrow">走势分析</span><h2>价格变化</h2><p id="trendSummary">—</p></section>
+        <section class="panel text-panel"><span class="eyebrow">购买建议</span><h2>是否值得入手</h2><p id="buyingAdvice">—</p></section>
+      </div>
+
+      <div class="two-column">
+        <section class="panel list-panel"><span class="eyebrow">型号依据</span><h2>判断线索</h2><ul id="evidenceList"></ul></section>
+        <section class="panel list-panel"><span class="eyebrow">注意事项</span><h2>识别限制</h2><ul id="warningsList"></ul></section>
+      </div>
+    </section>
+
+    <footer>识别结果来自截图视觉分析；模糊文字和曲线节点可能存在估算误差。</footer>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>
